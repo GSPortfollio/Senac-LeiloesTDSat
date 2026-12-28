@@ -154,12 +154,34 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        Integer id = null;
+    String textoId = id_produto_venda.getText().trim();
+
+    if (!textoId.isEmpty()) {
+        try {
+            id = Integer.valueOf(textoId);
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Informe um ID numérico válido.");
+            id_produto_venda.requestFocus();
+            return;
+        }
+    } else {
+        int linha = listaProdutos.getSelectedRow();
+        if (linha == -1) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Digite o ID do produto ou selecione uma linha na tabela."
+            );
+            return;
+        }
+        id = Integer.valueOf(listaProdutos.getValueAt(linha, 0).toString());
+    }
+
+    new ProdutosDAO().venderProduto(id);
+    id_produto_venda.setText("");
+    javax.swing.JOptionPane.showMessageDialog(this, "Produto marcado como Vendido.");
+    listarProdutos();
+    
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
