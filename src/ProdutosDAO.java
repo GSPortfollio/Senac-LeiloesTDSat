@@ -39,12 +39,25 @@ public class ProdutosDAO {
     }
     
     public ArrayList<ProdutosDTO> listarProdutos(){
-        
+        listagem.clear();
+        String sql = "SELECT id, nome, valor, status FROM produtos";
+        conn = new conectaDAO().connectDB();
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+            while (resultset.next()) {
+                ProdutosDTO dto = new ProdutosDTO();
+                dto.setId(resultset.getInt("id"));
+                dto.setNome(resultset.getString("nome"));
+                dto.setValor(resultset.getInt("valor"));
+                dto.setStatus(resultset.getString("status"));
+                listagem.add(dto);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar produtos: " + e.getMessage()); 
+        }
         return listagem;
     }
     
-    
-    
-        
 }
 
