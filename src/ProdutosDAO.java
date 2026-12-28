@@ -59,5 +59,41 @@ public class ProdutosDAO {
         return listagem;
     }
     
+    public void venderProduto(int id) {
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+        conn = new conectaDAO().connectDB();
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            prep.executeUpdate();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + e.getMessage());
+        } 
+        
+    }
+    
+    // ADICIONADO: busca apenas produtos com status "Vendido"
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ?";
+        conn = new conectaDAO().connectDB();
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            resultset = prep.executeQuery();
+            while (resultset.next()) {
+                ProdutosDTO dto = new ProdutosDTO();
+                dto.setId(resultset.getInt("id"));
+                dto.setNome(resultset.getString("nome"));
+                dto.setValor(resultset.getInt("valor"));
+                dto.setStatus(resultset.getString("status"));
+                vendidos.add(dto);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar produtos vendidos: " + e.getMessage());
+        } 
+        return vendidos;
+    }
 }
 
